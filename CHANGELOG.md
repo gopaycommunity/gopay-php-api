@@ -1,19 +1,24 @@
 
 # Changelog
 
-## Unreleased
+## 1.12.0
 
-- Added Docker development environment (`compose.yaml`, `docker/Dockerfile`): a service per supported PHP version (8.1–8.5) with Composer and pcov, `Makefile` drives it (`make help`, `make check` runs all CI checks locally) (development only, nothing changes for SDK users)
-- Fixed `customUserAgent` being ignored with a `GoPay\Config` object: `Config::toArray()` and `Config::fromArray()` now include it (`toArray()` returns the `customUserAgent` key, `null` when not set)
-- README updated to match the SDK: `getQrPayment()`, `getHistoryRefunds()`, `customUserAgent` option and `GoPay\Config` usage documented, fixed invalid gateway initiation example, removed the non-existent `VatRate` enum and the dead VersionEye badge
-- Added `composer security-audit` script (`composer audit --locked`), used by the CI security audit job
-- Removed an outdated internal comment from `Payments`
-- Logger no longer receives credentials: `JsonBrowser` passes `Logger::logHttpCommunication()` a copy of the request with the `Authorization` header value masked (`Bearer ***`, `Basic ***`, so neither the access token nor the client secret leaks) and a copy of the OAuth token response with `access_token` masked; the sent request and the returned response are unchanged
+### SDK users
+
 - Added support for Guzzle 8 (`guzzlehttp/guzzle` `^7.7.0 || ^8.0`); fixed `JsonBrowser` for it: HTTP 4xx responses no longer crash on the removed `ClientException::hasResponse()`, a body that failed JSON encoding is sent empty again instead of a status 500 response
-- CI job checking the SDK against Guzzle 8 (PHPStan and unit tests on PHP 8.1), `composer.lock` keeps Guzzle 7
-- Added PHPStan static analysis (level 8) for SDK sources and tests, run in CI
+- Logger no longer receives credentials: `JsonBrowser` passes `Logger::logHttpCommunication()` a copy of the request with the `Authorization` header value masked (`Bearer ***`, `Basic ***`, so neither the access token nor the client secret leaks) and a copy of the OAuth token response with `access_token` masked; the sent request and the returned response are unchanged
+- Fixed `customUserAgent` being ignored with a `GoPay\Config` object: `Config::toArray()` and `Config::fromArray()` now include it (`toArray()` returns the `customUserAgent` key, `null` when not set)
 - Public API typed via PHPDoc only, public signatures are unchanged
 - Fixed PHPDoc of `Request::$method` and `Response::$statusCode` to match actual values (no runtime change)
+- README updated to match the SDK: `getQrPayment()`, `getHistoryRefunds()`, `customUserAgent` option and `GoPay\Config` usage documented, fixed invalid gateway initiation example and `hasSucceed()` and `statusCode` description, Guzzle mentioned as a required dependency, removed the non-existent `VatRate` enum and the dead VersionEye badge, added Development section
+
+### Development
+
+- Added Docker development environment (`compose.yaml`, `docker/Dockerfile`): a service per supported PHP version (8.1–8.5) with Composer and pcov, `Makefile` drives it (`make help`, `make check` runs all CI checks locally)
+- Added `composer security-audit` script (`composer audit --locked`), used by the CI security audit job
+- Removed an outdated internal comment from `Payments`
+- CI job checking the SDK against Guzzle 8 (PHPStan and unit tests on PHP 8.1), `composer.lock` keeps Guzzle 7
+- Added PHPStan static analysis (level 8) for SDK sources and tests, run in CI
 - Added PHP-CS-Fixer (PER-CS 3.0 with PHP 8.1 migration rules), `composer cs-check` and `composer cs-fix` scripts, coding style checked in CI
 - Applied coding style to SDK sources, tests and examples (formatting only)
 - Composer platform pinned to PHP 8.1, the minimum supported version
@@ -37,7 +42,6 @@
 - CI runs `composer audit` (security audit of locked dependencies)
 - Upgraded `phpunit/phpunit` from 9.6.33 to 10.5.67 (`phpunit.xml.dist` migrated, deprecations and notices still fail the run)
 - Updated dev dependencies (PHPStan, PHP-CS-Fixer, CaptainHook)
-- README: fixed `hasSucceed()` and `statusCode` description, Guzzle mentioned as a required dependency, added Development section
 
 ## 1.11.1
 
