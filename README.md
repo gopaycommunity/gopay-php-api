@@ -70,7 +70,7 @@ Optional field | Data type | Default value | Documentation |
 `scope` | string | [`GoPay\Definition\TokenScope::ALL`](src/Definition/TokenScope.php) | <https://doc.gopay.com/#access-token> |
 `language` | string | [`GoPay\Definition\Language::ENGLISH`](src/Definition/Language.php) | language used in `createPayment` if `lang` is not specified + used for [localization of errors](https://doc.gopay.com/#errors)
 `timeout` | int | 30 | Browser timeout in seconds |
-`customUserAgent` | string | `GoPay PHP <SDK version>` | `User-Agent` header of API requests (array configuration only, `GoPay\Config` does not pass it on) |
+`customUserAgent` | string | `GoPay PHP <SDK version>` | `User-Agent` header of API requests |
 
 ### Available methods
 

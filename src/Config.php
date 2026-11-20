@@ -79,6 +79,7 @@ class Config
         $config->clientId = $arr['clientId'] ?? null;
         $config->clientSecret = $arr['clientSecret'] ?? null;
         $config->gatewayUrl = $arr['gatewayUrl'] ?? null;
+        $config->customUserAgent = $arr['customUserAgent'] ?? null;
 
         // Properties with default values are set only if their value is provided
         if (isset($arr['scope'])) {
@@ -95,7 +96,7 @@ class Config
     }
 
     /**
-     * @return array{goid: string|null, clientId: string|null, clientSecret: string|null, gatewayUrl: string|null, scope: string, language: string, timeout: int}
+     * @return array{goid: string|null, clientId: string|null, clientSecret: string|null, gatewayUrl: string|null, scope: string, language: string, timeout: int, customUserAgent: string|null}
      */
     public function toArray(): array
     {
@@ -107,6 +108,7 @@ class Config
             'scope' => $this->scope,
             'language' => $this->language,
             'timeout' => $this->timeout,
+            'customUserAgent' => $this->customUserAgent,
         ];
     }
 }
