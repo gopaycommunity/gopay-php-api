@@ -28,10 +28,8 @@ class JsonBrowser
      */
     public function send(Request $r)
     {
-        // ClientException always has a response in Guzzle 7, so the try block always returns
-        // @phpstan-ignore return.missing
         try {
-            // Legacy Guzzle 5 API, unreachable with the required Guzzle 7
+            // Legacy Guzzle 5 API, unreachable with the required Guzzle 7/8
             if (class_exists('\GuzzleHttp\Message\Request')) {
                 $client = new GuzzleClient();
                 $guzzRequest = $client->createRequest($r->method, $r->url); // @phpstan-ignore method.notFound
@@ -39,9 +37,10 @@ class JsonBrowser
                 $guzzRequest->setBody(\GuzzleHttp\Stream\Stream::factory($r->body)); // @phpstan-ignore class.notFound
             } else {
                 $client = new GuzzleClient(['timeout' => $this->timeout]);
-                // Body is false only when JSON encoding fails, Guzzle then sends an empty body
-                // @phpstan-ignore argument.type
-                $guzzRequest = new \GuzzleHttp\Psr7\Request($r->method, $r->url, $r->headers, $r->body);
+                // Body is false only when JSON encoding fails, an empty body is sent then
+                // (guzzlehttp/psr7 3 rejects a bool body, 2 cast it to an empty string)
+                $body = $r->body === false ? '' : $r->body;
+                $guzzRequest = new \GuzzleHttp\Psr7\Request($r->method, $r->url, $r->headers, $body);
             }
             $guzzResponse = $client->send($guzzRequest);
             $response = new Response((string) $guzzResponse->getBody());
@@ -50,13 +49,13 @@ class JsonBrowser
             $this->logger->logHttpCommunication($r, $response);
             return $response;
         } catch (ClientException $e) {
-            if ($e->hasResponse()) {
-                $response = new Response($e->getResponse()->getBody());
-                $response->json = json_decode($e->getResponse()->getBody(), true);
-                $response->statusCode = $e->getCode();
-                $this->logger->logHttpCommunication($r, $response);
-                return $response;
-            }
+            // ClientException always has a response (Guzzle 7 and 8), hasResponse() was removed in Guzzle 8
+            $body = (string) $e->getResponse()->getBody();
+            $response = new Response($body);
+            $response->json = json_decode($body, true);
+            $response->statusCode = $e->getCode();
+            $this->logger->logHttpCommunication($r, $response);
+            return $response;
         } catch (\Exception $ex) {
             $response = new Response($ex->getMessage());
             $response->statusCode = 500;

@@ -11,7 +11,7 @@
 
 - PHP >= 8.1
 - enabled extension `curl`, `json`
-- [`guzzlehttp/guzzle`](https://github.com/guzzle/guzzle) >= 7.7 (and its dependencies, e.g. `guzzlehttp/psr7`), used for all HTTP communication
+- [`guzzlehttp/guzzle`](https://github.com/guzzle/guzzle) 7 (>= 7.7) or 8 (and its dependencies, e.g. `guzzlehttp/psr7`), used for all HTTP communication
 
 Composer installs Guzzle automatically. If you don't use Composer, you have to install Guzzle
 and its dependencies yourself and register their autoloading together with the SDK.
