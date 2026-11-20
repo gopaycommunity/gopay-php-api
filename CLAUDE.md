@@ -17,7 +17,7 @@ GOPAY_TEST_DEBUG=1 composer test:integration       # print API responses from in
 bin/phpunit tests/integration/RefundTest.php       # single test file
 bin/phpunit --filter testRefundPayment             # single test method
 composer validate --strict                         # CI also runs this
-composer audit --locked                            # security audit of locked dependencies, CI runs it as a separate job (not in the git hook)
+composer security-audit                            # security audit of locked dependencies (composer audit --locked), CI runs it as a separate job (not in the git hook)
 composer phpstan                                   # PHPStan on src + tests (config phpstan.neon.dist, level 8), CI also runs this
 composer cs-check                                  # PHP-CS-Fixer dry run with diff (config .php-cs-fixer.dist.php), CI also runs this
 composer cs-fix                                    # apply coding style fixes

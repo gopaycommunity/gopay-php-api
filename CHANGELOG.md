@@ -3,6 +3,7 @@
 
 ## Unreleased
 
+- Added `composer security-audit` script (`composer audit --locked`), used by the CI security audit job
 - Removed an outdated internal comment from `Payments`
 - Logger no longer receives credentials: `JsonBrowser` passes `Logger::logHttpCommunication()` a copy of the request with the `Authorization` header value masked (`Bearer ***`, `Basic ***`, so neither the access token nor the client secret leaks) and a copy of the OAuth token response with `access_token` masked; the sent request and the returned response are unchanged
 - Added support for Guzzle 8 (`guzzlehttp/guzzle` `^7.7.0 || ^8.0`); fixed `JsonBrowser` for it: HTTP 4xx responses no longer crash on the removed `ClientException::hasResponse()`, a body that failed JSON encoding is sent empty again instead of a status 500 response

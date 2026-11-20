@@ -47,7 +47,7 @@ jobs:
           php-version: "8.1"
 
       - name: Audit dependencies for known vulnerabilities
-        run: composer audit --locked
+        run: composer security-audit
 
   build:
     runs-on: ${{ matrix.operating-system }}
