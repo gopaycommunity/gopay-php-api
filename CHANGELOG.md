@@ -3,6 +3,7 @@
 
 ## Unreleased
 
+- Added Docker development environment (`compose.yaml`, `docker/Dockerfile`): a service per supported PHP version (8.1–8.5) with Composer and pcov, `Makefile` drives it (`make help`, `make check` runs all CI checks locally) (development only, nothing changes for SDK users)
 - Fixed `customUserAgent` being ignored with a `GoPay\Config` object: `Config::toArray()` and `Config::fromArray()` now include it (`toArray()` returns the `customUserAgent` key, `null` when not set)
 - README updated to match the SDK: `getQrPayment()`, `getHistoryRefunds()`, `customUserAgent` option and `GoPay\Config` usage documented, fixed invalid gateway initiation example, removed the non-existent `VatRate` enum and the dead VersionEye badge
 - Added `composer security-audit` script (`composer audit --locked`), used by the CI security audit job

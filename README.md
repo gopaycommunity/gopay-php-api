@@ -272,6 +272,32 @@ CI runs the same checks plus `composer security-audit`, unit tests on PHP 8.1–
 and integration tests once (Ubuntu, PHP 8.4) together with the unit tests to measure code coverage.
 `composer.lock` pins Guzzle 7, so a separate job upgrades to Guzzle 8 and runs PHPStan and unit tests on PHP 8.1.
 
+### Docker
+
+Only Docker with Compose (and `make`) is needed on the host. [compose.yaml](compose.yaml) has a service
+for every supported PHP version (`php81`, `php82`, `php83`, `php84`, `php85`), each with Composer, git and pcov.
+The project is mounted to `/app` and `vendor/` is shared by all versions (`config.platform.php` is 8.1).
+The [Makefile](Makefile) drives it, `make` lists all targets:
+
+```bash
+make setup                    # first run: build + install + hooks, nothing else is needed on the host
+make build                    # build images (containers run as the host user)
+make install                  # composer install
+make test-unit                # unit tests on PHP 8.1, other version: make test-unit PHP=8.5
+make test-integration         # tests against the GoPay sandbox
+make coverage                 # all tests + HTML report in build/coverage/html
+make phpstan                  # also cs-check, cs-fix, validate, audit
+make shell PHP=8.4            # bash in the container
+make composer ARGS="outdated" # any composer command
+make test-all                 # unit tests on PHP 8.1–8.5
+make check                    # what CI runs: validate, audit, cs-check, phpstan, unit tests on 8.1–8.5
+make check-integration        # + integration tests with coverage on PHP 8.4
+make guzzle8                  # PHPStan + unit tests with Guzzle 8, composer.lock is restored afterwards
+make hooks                    # pre-commit hook running in Docker, for hosts without PHP
+```
+
+Without make, call Compose directly, e.g. `docker compose run --rm php85 composer test:unit`.
+
 ## License
 
 Copyright (c) 2015 GoPay.com. MIT Licensed,

@@ -22,7 +22,12 @@ composer phpstan                                   # PHPStan on src + tests (con
 composer cs-check                                  # PHP-CS-Fixer dry run with diff (config .php-cs-fixer.dist.php), CI also runs this
 composer cs-fix                                    # apply coding style fixes
 bin/captainhook install -f                         # (re)install git hooks; normally done automatically by composer install
+make setup                                         # Docker dev environment, first run: build images, composer install, pre-commit hook in Docker
+make help                                          # lists Docker targets (make test-unit PHP=8.5, make shell, ...)
+make check                                         # all CI checks in Docker (validate, audit, cs, phpstan, unit tests on 8.1–8.5); check-integration, guzzle8
 ```
+
+Docker ([compose.yaml](compose.yaml), [docker/Dockerfile](docker/Dockerfile)) is for development only: one image per supported PHP version (base `php:X-cli-trixie`, pinned Debian on purpose: an old cached `-cli` tag broke `apt-get`), Composer, git, pcov (off unless `PCOV_ENABLED=1`). Services `php81` … `php85`, driven by the [Makefile](Makefile) (`PHP=8.x` picks the version). Containers run as the host user (Makefile exports `UID`/`GID`, compose defaults to 1000) so files in the mounted `/app` are not root-owned; `vendor/` is shared by all versions thanks to `config.platform.php`. When a new PHP version is supported, add a service to `compose.yaml` and the version to `PHP_VERSIONS` in the Makefile.
 
 Git hooks are managed by CaptainHook ([captainhook.json](captainhook.json)), installed into `.git/hooks` by the `captainhook/hook-installer` Composer plugin. The `pre-commit` hook runs on staged files only: PHP-CS-Fixer dry run and PHPStan on staged `*.php`, `composer validate --strict` when `composer.json`/`composer.lock` is staged. Tests are intentionally not in the hook (integration tests need network and are slow). Tools are invoked as `php bin/...`, so `php` in `PATH` must be >= 8.1. Bypass with `git commit --no-verify`.
 
