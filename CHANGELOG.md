@@ -3,6 +3,7 @@
 
 ## Unreleased
 
+- README updated to match the SDK: `getQrPayment()`, `getHistoryRefunds()`, `customUserAgent` option and `GoPay\Config` usage documented, fixed invalid gateway initiation example, removed the non-existent `VatRate` enum and the dead VersionEye badge
 - Added `composer security-audit` script (`composer audit --locked`), used by the CI security audit job
 - Removed an outdated internal comment from `Payments`
 - Logger no longer receives credentials: `JsonBrowser` passes `Logger::logHttpCommunication()` a copy of the request with the `Authorization` header value masked (`Bearer ***`, `Basic ***`, so neither the access token nor the client secret leaks) and a copy of the OAuth token response with `access_token` masked; the sent request and the returned response are unchanged
