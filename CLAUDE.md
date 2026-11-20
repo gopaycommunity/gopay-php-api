@@ -10,7 +10,8 @@
 composer install                                   # composer bin-dir is ./bin, so tools land in bin/
 composer test                                      # run all tests (bin/phpunit, uses phpunit.xml.dist)
 composer test:unit                                 # offline unit tests (CI: PHP 8.1–8.5 on Ubuntu, PHP 8.1 on Windows and macOS)
-composer test:integration                          # sandbox tests (CI runs them once, Ubuntu + PHP 8.4)
+composer test:integration                          # sandbox tests (CI runs them once, Ubuntu + PHP 8.4, locked Guzzle 7; a Guzzle 8 job on PHP 8.1 runs only PHPStan + unit tests)
+composer update guzzlehttp/guzzle:^8.0 -W          # test against Guzzle 8 locally (lock pins Guzzle 7, revert with git checkout composer.lock && composer install)
 composer test:coverage                             # all tests + HTML report in build/coverage/html, needs pcov or Xdebug (XDEBUG_MODE=coverage)
 GOPAY_TEST_DEBUG=1 composer test:integration       # print API responses from integration tests (TestUtils::debug, to STDERR)
 bin/phpunit tests/integration/RefundTest.php       # single test file

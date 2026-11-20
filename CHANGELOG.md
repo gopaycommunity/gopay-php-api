@@ -4,6 +4,7 @@
 ## Unreleased
 
 - Added support for Guzzle 8 (`guzzlehttp/guzzle` `^7.7.0 || ^8.0`); fixed `JsonBrowser` for it: HTTP 4xx responses no longer crash on the removed `ClientException::hasResponse()`, a body that failed JSON encoding is sent empty again instead of a status 500 response
+- CI job checking the SDK against Guzzle 8 (PHPStan and unit tests on PHP 8.1), `composer.lock` keeps Guzzle 7
 - Added PHPStan static analysis (level 8) for SDK sources and tests, run in CI
 - Public API typed via PHPDoc only, public signatures are unchanged
 - Fixed PHPDoc of `Request::$method` and `Response::$statusCode` to match actual values (no runtime change)

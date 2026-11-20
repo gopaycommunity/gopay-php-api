@@ -261,6 +261,7 @@ on staged PHP files and `composer validate` when `composer.json` or `composer.lo
 Reinstall it with `bin/captainhook install -f`, bypass it with `git commit --no-verify`.
 CI runs the same checks plus `composer audit`, unit tests on PHP 8.1–8.5 on Ubuntu and on PHP 8.1 on Windows and macOS,
 and integration tests once (Ubuntu, PHP 8.4) together with the unit tests to measure code coverage.
+`composer.lock` pins Guzzle 7, so a separate job upgrades to Guzzle 8 and runs PHPStan and unit tests on PHP 8.1.
 
 ## License
 
