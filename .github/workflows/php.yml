@@ -4,6 +4,9 @@ on:
   - push
   - pull_request
 
+permissions:
+  contents: read
+
 jobs:
   code-quality:
     runs-on: ubuntu-latest
@@ -44,7 +47,7 @@ jobs:
           php-version: "8.1"
 
       - name: Audit dependencies for known vulnerabilities
-        run: composer audit --locked
+        run: composer security-audit
 
   build:
     runs-on: ${{ matrix.operating-system }}
@@ -108,7 +111,36 @@ jobs:
 
       - name: Upload coverage report
         if: always() && hashFiles('build/coverage/clover.xml') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: build/coverage/
+
+  # composer.lock pins Guzzle 7, this job checks the SDK against Guzzle 8
+  # (also allowed by composer.json) on the minimum supported PHP. PHPStan catches
+  # removed Guzzle APIs. Only unit tests run, so no more sandbox payments are created
+  # (integration tests, the only ones using the real Guzzle client, run with Guzzle 7).
+  guzzle-8:
+    runs-on: ubuntu-latest
+
+    name: Guzzle 8 static analysis and unit tests
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+
+      - name: Install dependencies with Guzzle 8
+        run: composer update guzzlehttp/guzzle:^8.0 --with-all-dependencies --prefer-dist --no-progress
+
+      - name: Show installed Guzzle packages
+        run: composer show 'guzzlehttp/*'
+
+      - name: Run static analysis
+        run: composer phpstan
+
+      - name: Run unit tests
+        run: php vendor/phpunit/phpunit/phpunit --testsuite unit

@@ -144,6 +144,26 @@ class GoPayTest extends TestCase
         $this->assertSame('My Shop 1.0', $browser->lastRequest()->headers['User-Agent']);
     }
 
+    public function testCustomUserAgentFromConfigObjectOverridesDefault(): void
+    {
+        $config = new Config('client-id', 'client-secret', '123', 'https://gw.sandbox.gopay.com', 'My Shop 1.0');
+        $browser = new RecordingBrowser();
+
+        (new GoPay($config, $browser))->call('/x', 'Bearer t', RequestMethods::GET);
+
+        $this->assertSame('My Shop 1.0', $browser->lastRequest()->headers['User-Agent']);
+    }
+
+    public function testConfigObjectWithoutCustomUserAgentUsesDefault(): void
+    {
+        $config = new Config('client-id', 'client-secret', '123', 'https://gw.sandbox.gopay.com');
+        $browser = new RecordingBrowser();
+
+        (new GoPay($config, $browser))->call('/x', 'Bearer t', RequestMethods::GET);
+
+        $this->assertSame(GoPay::DEFAULT_USER_AGENT, $browser->lastRequest()->headers['User-Agent']);
+    }
+
     public function testGetConfigReturnsValueFromArrayConfig(): void
     {
         $gopay = $this->gopay(['goid' => '123']);

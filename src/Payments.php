@@ -221,9 +221,6 @@ class Payments
         return $this->post('/eet-receipts', GoPay::JSON, $filter);
     }
 
-
-    // prepsat metodu api na metody GET a POST, a metode call se bude predavat parametr METHOD
-
     /**
      * If the access token cannot be obtained, the OAuth error response is returned instead.
      *

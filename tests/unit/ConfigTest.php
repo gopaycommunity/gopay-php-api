@@ -55,9 +55,17 @@ class ConfigTest extends TestCase
                 'scope' => TokenScope::ALL,
                 'language' => Language::ENGLISH,
                 'timeout' => 30,
+                'customUserAgent' => null,
             ],
             Config::parseUserConfig($config)
         );
+    }
+
+    public function testParseConfigObjectKeepsCustomUserAgent(): void
+    {
+        $config = new Config('client-id', 'client-secret', '123', 'https://gw.sandbox.gopay.com/api', 'My Shop 1.0');
+
+        $this->assertSame('My Shop 1.0', Config::parseUserConfig($config)['customUserAgent']);
     }
 
     public function testFromArrayToArrayRoundTrip(): void
@@ -70,6 +78,7 @@ class ConfigTest extends TestCase
             'scope' => TokenScope::CREATE_PAYMENT,
             'language' => Language::CZECH,
             'timeout' => 5,
+            'customUserAgent' => 'My Shop 1.0',
         ];
 
         $this->assertSame($array, Config::fromArray($array)->toArray());
@@ -84,5 +93,6 @@ class ConfigTest extends TestCase
         $this->assertSame(TokenScope::ALL, $config->scope);
         $this->assertSame(Language::ENGLISH, $config->language);
         $this->assertSame(30, $config->timeout);
+        $this->assertNull($config->customUserAgent);
     }
 }
