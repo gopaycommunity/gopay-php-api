@@ -16,6 +16,10 @@
       "homepage": "https://github.com/gopaycommunity/gopay-php-api/contributors"
     }
   ],
+  "support": {
+    "source": "https://github.com/gopaycommunity/gopay-php-api",
+    "issues": "https://github.com/gopaycommunity/gopay-php-api/issues"
+  },
   "config": {
     "bin-dir": "bin",
     "optimize-autoloader": true,
