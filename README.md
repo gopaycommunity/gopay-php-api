@@ -1,10 +1,5 @@
 # GoPay's PHP SDK for Payments REST API
 
-> **Repository moved:** This repository was renamed from `gopaycommunity/payments-sdk-php`
-> to **[gopaycommunity/gopay-php-api](https://github.com/gopaycommunity/gopay-php-api)**.
-> The Composer package name stays the same (`gopay/payments-sdk-php`) and the Packagist
-> package is being moved to the new repository URL: https://github.com/gopaycommunity/gopay-php-api
-
 [![License](https://poser.pugx.org/gopay/payments-sdk-php/license)](https://packagist.org/packages/gopay/payments-sdk-php)
 [![Latest Stable Version](https://poser.pugx.org/gopay/payments-sdk-php/v/stable)](https://packagist.org/packages/gopay/payments-sdk-php)
 [![Total Downloads](https://poser.pugx.org/gopay/payments-sdk-php/downloads)](https://packagist.org/packages/gopay/payments-sdk-php)
