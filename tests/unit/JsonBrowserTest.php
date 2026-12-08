@@ -35,6 +35,25 @@ class JsonBrowserTest extends TestCase
     }
 
     /**
+     * Body is false when JSON encoding fails. guzzlehttp/psr7 3 (Guzzle 8) rejects a bool body
+     * with a TypeError that would escape send(), so an empty body is sent instead and the request
+     * fails on the unsupported scheme like any other.
+     */
+    public function testFalseBodyIsSentAsEmptyBody(): void
+    {
+        $logger = $this->createRecordingLogger();
+        $request = $this->createUnreachableRequest();
+        $request->body = false;
+
+        $response = (new JsonBrowser($logger, 5))->send($request);
+
+        $this->assertSame(500, $response->statusCode);
+        $this->assertStringContainsString('unsupported', $response->rawBody);
+        $this->assertFalse($request->body, 'Sent request must not be modified');
+        $this->assertCount(1, $logger->logged);
+    }
+
+    /**
      * @return iterable<string, array{string, string}>
      */
     public static function provideAuthorizationHeaders(): iterable
