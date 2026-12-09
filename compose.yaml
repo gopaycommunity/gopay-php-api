@@ -1,0 +1,50 @@
+# Development environment with every supported PHP version and Composer.
+# The project is mounted to /app, vendor/ is shared by all versions
+# (composer.json pins config.platform.php to 8.1, so the lock fits all of them).
+#
+# Normally driven by the Makefile (`make help`), directly e.g.:
+#   docker compose run --rm php85 composer test:unit
+#
+# Host user other than 1000:1000 without make: UID=$(id -u) GID=$(id -g) docker compose build
+
+x-php: &php
+  volumes:
+    - .:/app
+    - composer-cache:/home/dev/.composer/cache
+  environment:
+    GOPAY_TEST_DEBUG: ${GOPAY_TEST_DEBUG:-}
+    # pcov is installed but off; `make coverage` sets PCOV_ENABLED=1
+    PCOV_ENABLED: ${PCOV_ENABLED:-0}
+  working_dir: /app
+
+x-build: &build
+  context: docker
+  args: &args
+    UID: ${UID:-1000}
+    GID: ${GID:-1000}
+
+services:
+  # minimal supported version, the default for code quality checks (as in CI)
+  php81:
+    <<: *php
+    image: gopay-php-sdk-dev:8.1
+    build: { <<: *build, args: { <<: *args, PHP_VERSION: "8.1" } }
+  php82:
+    <<: *php
+    image: gopay-php-sdk-dev:8.2
+    build: { <<: *build, args: { <<: *args, PHP_VERSION: "8.2" } }
+  php83:
+    <<: *php
+    image: gopay-php-sdk-dev:8.3
+    build: { <<: *build, args: { <<: *args, PHP_VERSION: "8.3" } }
+  php84:
+    <<: *php
+    image: gopay-php-sdk-dev:8.4
+    build: { <<: *build, args: { <<: *args, PHP_VERSION: "8.4" } }
+  php85:
+    <<: *php
+    image: gopay-php-sdk-dev:8.5
+    build: { <<: *build, args: { <<: *args, PHP_VERSION: "8.5" } }
+
+volumes:
+  composer-cache:
